@@ -142,7 +142,10 @@ async function fetchRSS() {
     }
 
     const xmlText = await response.text();
-    const writings = parseRSS(xmlText, page === 1 ? 0 : allWritings.length);
+    // note の RSS は ?page= を無視して同じ内容を返すことがある。
+    // 既に取った記事しか無いページが来たら終端とみなす（重複で膨らむのを防ぐ）
+    const seen = new Set(allWritings.map((w) => w.link));
+    const writings = parseRSS(xmlText, allWritings.length).filter((w) => !seen.has(w.link));
 
     if (writings.length === 0) {
       hasMore = false;
