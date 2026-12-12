@@ -55,7 +55,6 @@
     "facebook": "https://www.facebook.com/yuta.kanehara",
     "youtrust": "https://youtrust.jp/users/yukagil",
     "note": "https://note.com/yukagil",
-    "xArticles": "https://x.com/yukagil/articles",
     "qabox": "https://note.com/qa/yukagil"
   },
   "contact": {
@@ -126,7 +125,18 @@
   "services": [
     {
       "name": "外部顧問・アドバイザリー",
-      "detail": "組織変革・リーダー育成・チームトレーニング等の伴走支援",
+      "detail": "プロダクト戦略や構想段階の企画を、論点と実現性の整理から具体化まで一緒に進めます",
+      "links": [
+        {
+          "label": "Muture",
+          "href": "https://muture.jp/"
+        }
+      ],
+      "contact": true
+    },
+    {
+      "name": "プロダクトコーチング",
+      "detail": "リーダー育成やチームトレーニングに、単発または定期で伴走します",
       "links": [
         {
           "label": "Muture",
@@ -136,27 +146,12 @@
           "label": "Product People",
           "href": "https://productpeople.jp/"
         }
-      ]
+      ],
+      "contact": true
     },
     {
-      "name": "プロダクトコーチング(単発)",
-      "detail": "目安: 5,000円程度 / 1時間オンラインMTG",
-      "price": {
-        "amount": 5000,
-        "currency": "JPY",
-        "unit": "1時間",
-        "approximate": true
-      },
-      "links": [
-        {
-          "label": "Granty PM",
-          "href": "https://granty.me/pm-soudan/pm_37"
-        }
-      ]
-    },
-    {
-      "name": "プロダクトコーチング(定期)",
-      "detail": "目安: パーソナルジム程度 / 月2〜4回のMTG＋非同期サポート"
+      "name": "プロダクトスタジオ",
+      "detail": "プロダクトの初期フェーズを、構想から実装まで議論しながら一緒につくります。案件に合わせてデザイナーやエンジニアもアサインします"
     }
   ]
 }

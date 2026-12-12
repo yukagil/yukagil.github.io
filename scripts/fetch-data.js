@@ -1,6 +1,8 @@
 // ビルド時に外部データを取得して静的JSONとして保存するスクリプト。
 //
 // 取得するのは note RSS（執筆記事）と質問箱の OGP だけ。
+// 記事の要約は RSS に無いので src/data/writingSummaries.json に手で書き、
+// 記事のキー（URL 末尾の n...）で突き合わせて writings.json に入れる。
 // 登壇・取材は src/data/{speakings,interviews}.json を手で編集する
 // （microCMS から移行済み。年3〜4件の更新に CMS は割に合わなかった）
 import { writeFileSync, mkdirSync, existsSync, readFileSync } from 'fs';
@@ -167,6 +169,14 @@ async function fetchRSS() {
 
   if (allWritings.length === 0) {
     throw new Error('RSS fetch returned zero items — refusing to overwrite existing data');
+  }
+
+  // 手書きの要約を足す。新しい記事は要約が無いまま出るので、書く対象を知らせる
+  const summaries = JSON.parse(readFileSync(resolve(OUTPUT_DIR, 'writingSummaries.json'), 'utf8'));
+  for (const w of allWritings) {
+    const summary = summaries[w.link.split('/').pop()];
+    if (summary) w.summary = summary;
+    else console.warn(`   ⚠️ 要約が未記入: ${w.title} (${w.link})`);
   }
 
   const outputPath = saveJson('writings.json', allWritings);

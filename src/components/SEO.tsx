@@ -189,17 +189,6 @@ export default function SEO({
         serviceType: 'Product Management Advisory',
         provider: { '@id': `${baseUrl}/#person` },
         areaServed: { '@type': 'Country', name: 'Japan' },
-        ...('price' in s && s.price
-          ? {
-              offers: {
-                '@type': 'Offer',
-                price: s.price.amount,
-                priceCurrency: s.price.currency,
-                description: `${s.price.unit}あたりの目安金額`,
-                availability: 'https://schema.org/InStock',
-              },
-            }
-          : {}),
       })),
     ],
   };

@@ -93,16 +93,17 @@ function buildLlmsTxt() {
     if (s.links) {
       for (const l of s.links) L.push(`  - ${l.label}: ${l.href}`);
     }
-    if (!s.links) L.push(`  - 問い合わせ: ${profile.contact.formUrl}`);
+    if (!s.links || s.contact) L.push(`  - 問い合わせ: ${profile.contact.formUrl}`);
   }
   L.push('');
 
   L.push('## Writings');
   L.push('');
-  L.push(`note と X で、プロダクトマネジメントや組織の話を中心に書いています。全件は ${BASE_URL}/data/writings.json を参照してください。`);
+  L.push(`note で、プロダクトマネジメントや組織の話を中心に書いています。全件は ${BASE_URL}/data/writings.json を参照してください。`);
   L.push('');
   for (const w of writings) {
     L.push(`- [${w.title}](${w.link}) — ${w.source}, ${w.date}`);
+    if (w.summary) L.push(`  - ${w.summary}`);
   }
   L.push('');
 

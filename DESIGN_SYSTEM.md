@@ -363,7 +363,7 @@ Active: translateY(0), --shadow-press background
 ```
 
 **Interior layout (left to right):**
-1. **Thumbnail**: 48x48px rounded square (`--radius-sm`), `object-cover`. If no image, show placeholder with subtle icon centered on `--color-surface-alt` background.
+1. **Thumbnail**: 48x48px rounded square (`--radius-sm`), `object-cover`. If no image, show placeholder with subtle icon centered on `--color-surface-alt` background. Writings rows use a 112px-wide thumbnail in note's header ratio (1280:670), placed on the right, because note header images are landscape and carry the title.
 2. **Content stack** (flex-col, gap-1):
    - Source/event name: `text-xs`, `--color-text-tertiary`, Zen Kaku Gothic New 500
    - Title: `text-sm`, `--color-text-primary`, Zen Kaku Gothic New 700, line-clamp-2

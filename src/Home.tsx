@@ -22,6 +22,7 @@ import {
 
 import staticSpeakings from './data/speakings.json';
 import staticInterviews from './data/interviews.json';
+import staticWritings from './data/writings.json';
 import staticProfile from './data/profile.json';
 import qabox from './data/qabox.json';
 
@@ -54,6 +55,15 @@ interface Interview {
   title: string;
   summary?: string;
   link: string;
+  imageUrl?: string;
+}
+
+interface Writing {
+  id: string;
+  title: string;
+  date: string;
+  link: string;
+  summary?: string;
   imageUrl?: string;
 }
 
@@ -90,6 +100,8 @@ interface ServiceItem {
   name: string;
   detail: string;
   links?: { label: string; href: string }[];
+  // 外部リンクがあっても、問い合わせへの導線を併せて出す
+  contact?: boolean;
 }
 
 // --- Data ---
@@ -125,6 +137,10 @@ function calculateAge() {
 
 const interviews = staticInterviews as Interview[];
 const speakings = staticSpeakings as Speaking[];
+const writings = staticWritings as Writing[];
+const writingYears = [...new Set(writings.map((w) => w.date.slice(0, 4)))].sort().reverse();
+const WRITINGS_INITIAL = 3;
+const WRITINGS_STEP = 5;
 
 // 登壇は11件・4年ぶんあるので年で絞れるようにする。
 // Interviews は3件しかなく、チップのほうが中身より多くなるので付けない
@@ -139,6 +155,9 @@ export default function Home() {
   const [showQr, setShowQr] = useState(false);
   const [showAllInterviews, setShowAllInterviews] = useState(false);
   const [showAllSpeakings, setShowAllSpeakings] = useState(false);
+  // 21本を一度に開くと長すぎるので、5本ずつ開く
+  const [writingsShown, setWritingsShown] = useState(WRITINGS_INITIAL);
+  const [writingYear, setWritingYear] = useState('all');
   const [speakingYear, setSpeakingYear] = useState('all');
   const flashRef = useRef<HTMLDivElement>(null);
 
@@ -470,23 +489,43 @@ export default function Home() {
           )}
         </Section>
 
-        {/* Writings — link blocks to the platforms where I write */}
+        {/* Writings — note の記事を、行ごとに小さなサムネイル付きで並べる */}
         <Section title="Writings">
           <p className="text-sm leading-relaxed mb-4" style={{ color: 'var(--color-text-secondary)' }}>
-            プロダクトマネジメントや組織の話を中心に、考えたことを書いています。じっくりまとめた記事は note、その手前の短い思考は X（記事）に。
+            プロダクトマネジメントや組織の話を中心に、考えたことを note に書いています。
           </p>
-          <div className="grid grid-cols-2 gap-3">
-            <WriteBlock
+          <YearChips years={writingYears} value={writingYear} onChange={setWritingYear} />
+          <ul className="flex flex-col gap-0 list-none">
+            {writings.map((item, i) => (
+              <li
+                key={item.id}
+                hidden={
+                  writingYear === 'all' ? i >= writingsShown : !item.date.startsWith(writingYear)
+                }
+              >
+                <WritingRow item={item} />
+              </li>
+            ))}
+          </ul>
+          <div className="flex items-center justify-between gap-3">
+            {writingYear === 'all' && writings.length > WRITINGS_INITIAL ? (
+              <MoreButton
+                expanded={writingsShown >= writings.length}
+                onClick={() =>
+                  setWritingsShown((n) => (n >= writings.length ? WRITINGS_INITIAL : n + WRITINGS_STEP))
+                }
+              />
+            ) : <span />}
+            <a
               href="https://note.com/yukagil"
-              label="note"
-              icon={<img src="https://assets.st-note.com/poc-image/manual/note-common-images/production/icons/android-chrome-192x192.png" alt="note" className="w-6 h-6 rounded" />}
-            />
-            <WriteBlock
-              href="https://x.com/yukagil/articles"
-              label="記事"
-              labelClassName="text-xs"
-              icon={<img src="https://abs.twimg.com/responsive-web/client-web/icon-svg.ea5ff4aa.svg" alt="X" className="w-6 h-6" />}
-            />
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-3 inline-flex items-center gap-1 text-xs font-bold py-2 link-accent"
+              style={{ color: 'var(--color-accent)' }}
+            >
+              note で読む
+              <ExternalLink size={10} className="opacity-60" />
+            </a>
           </div>
 
           {/* 質問箱 — 記事やプロダクトマネジメントへの質問はこちら */}
@@ -530,8 +569,8 @@ export default function Home() {
                       <ExternalLink size={10} className="opacity-60" />
                     </a>
                   ))}
-                  {/* 外部の受け皿がない項目だけ、問い合わせへ送る */}
-                  {!s.links && (
+                  {/* 外部の受け皿がない項目と、contact を立てた項目は問い合わせへ送る */}
+                  {(!s.links || s.contact) && (
                     <a
                       href="#contact"
                       onClick={(e) => {
@@ -570,11 +609,9 @@ export default function Home() {
             ))}
           </ul>
 
-          <ContactForm />
-
-          {/* フォーム以外の導線も明示しておく（エージェントが連絡手段を提示できるように） */}
-          <div className="mt-8 pt-6" style={{ borderTop: '1px solid var(--color-border)' }}>
-            <p className="text-xs mb-3" style={{ color: 'var(--color-text-muted)' }}>
+          {/* フォーム以外の導線。フォームの下だとセクションの外に見えるので、フォームの前に置く */}
+          <div className="mb-8">
+            <p className="text-sm mb-2" style={{ color: 'var(--color-text-secondary)' }}>
               フォーム以外でも、SNS のダイレクトメッセージから連絡いただけます。
             </p>
             <ul className="flex flex-wrap gap-x-4 gap-y-2 list-none">
@@ -596,6 +633,8 @@ export default function Home() {
                 ))}
             </ul>
           </div>
+          <ContactForm />
+
         </Section>
 
         {/* Footer */}
@@ -985,29 +1024,44 @@ function InterviewRow({ item }: { item: Interview }) {
   );
 }
 
-function WriteBlock({ href, label, icon, labelClassName = 'text-sm' }: {
-  href: string;
-  label: string;
-  icon: React.ReactNode;
-  labelClassName?: string;
-}) {
+// note の配信元は ?width= で縮小した画像を返す。表示幅に合った大きさを頼む。
+// 800px の画像を1/7に縮めて表示するとブラウザの縮小でぼやけるため
+function noteThumb(url: string, width: number) {
+  return url.replace(/\?width=\d+$/, '') + `?width=${width}`;
+}
+
+function WritingRow({ item }: { item: Writing }) {
   return (
     <a
-      href={href}
+      href={item.link}
       target="_blank"
       rel="noopener noreferrer"
-      className="group flex items-center justify-between gap-2 rounded-xl px-4 py-3.5 transition-shadow hover:shadow-md"
-      style={{ border: '1px solid var(--color-border)', backgroundColor: 'var(--color-bg)' }}
+      className="group flex items-center gap-3 py-2.5 px-2 -mx-2 rounded-lg transition-colors game-select"
     >
-      <span className="flex items-center gap-2 min-w-0">
-        {icon}
-        <span className={`${labelClassName} font-bold truncate`}>{label}</span>
-      </span>
-      <ExternalLink
-        size={12}
-        className="flex-shrink-0 transition-opacity opacity-40 group-hover:opacity-100"
-        style={{ color: 'var(--color-accent)' }}
-      />
+      <div className="min-w-0 flex-1">
+        <div className="text-sm font-medium line-clamp-2">{item.title}</div>
+        {item.summary && (
+          <p className="text-xs mt-0.5 line-clamp-2" style={{ color: 'var(--color-text-secondary)' }}>
+            {item.summary}
+          </p>
+        )}
+        <DateText date={item.date} className="font-mono text-xs" />
+      </div>
+      {/* 枠は note の見出し画像の比率（1280:670）に合わせ、切り落とさない */}
+      <div
+        className="w-28 aspect-[1280/670] flex-shrink-0 rounded overflow-hidden"
+        style={{ backgroundColor: 'var(--color-surface)' }}
+      >
+        {item.imageUrl && (
+          <img
+            src={noteThumb(item.imageUrl, 224)}
+            srcSet={`${noteThumb(item.imageUrl, 224)} 2x, ${noteThumb(item.imageUrl, 336)} 3x`}
+            alt=""
+            loading="lazy"
+            className="w-full h-full object-cover"
+          />
+        )}
+      </div>
     </a>
   );
 }
