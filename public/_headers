@@ -1,0 +1,10 @@
+# ファイル名にハッシュが入るので、中身が変われば URL も変わる。1年キャッシュしてよい
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# 画像は名前が変わらない。1日は再検証なしで使い、その後も裏で更新しながら古いものを出す
+/images/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=2592000
+
+/pixel-avatar.png
+  Cache-Control: public, max-age=86400, stale-while-revalidate=2592000

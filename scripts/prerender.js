@@ -38,6 +38,22 @@ if (!html || html.length < 500) {
   fail(`レンダリング結果が短すぎます（${html?.length ?? 0} 文字）。SSR が正しく動いていない可能性があります`);
 }
 
-writeFileSync(TEMPLATE_PATH, template.replace(ROOT_DIV, `<div id="root">${html}</div>`));
+// CSS は HTML に埋め込む。外部ファイルだと、その取得が終わるまで最初の描画が始まらない。
+// 対象はエントリの CSS 1本だけ（遅延チャンクの CSS は JS が必要なときに読み込む）。
+let inlinedCssBytes = 0;
+const page = template
+  .replace(/<link rel="stylesheet"[^>]*href="(\/assets\/[^"]+\.css)"[^>]*>/, (tag, href) => {
+    const cssPath = resolve(ROOT, 'dist', href.slice(1));
+    if (!existsSync(cssPath)) return tag;
+    const css = readFileSync(cssPath, 'utf-8');
+    inlinedCssBytes = css.length;
+    return `<style>${css.replace(/<\/style/gi, '<\\/style')}</style>`;
+  })
+  .replace(ROOT_DIV, `<div id="root">${html}</div>`);
+
+if (!inlinedCssBytes) fail('エントリの CSS を埋め込めませんでした（vite の出力形式が変わった可能性があります）');
+
+writeFileSync(TEMPLATE_PATH, page);
+console.log(`✓ prerender: CSS ${inlinedCssBytes.toLocaleString()} 文字を埋め込みました`);
 
 console.log(`✓ prerender: dist/index.html に ${html.length.toLocaleString()} 文字を埋め込みました`);
