@@ -31,3 +31,6 @@ public/data/
 *.njsproj
 *.sln
 *.sw?
+
+# cf のビルド出力
+.cloudflare
