@@ -81,7 +81,7 @@ function buildLlmsTxt() {
     L.push('');
     for (const ph of profile.photos) L.push(`- ${ph.label}: ${BASE_URL}${ph.url}（${ph.size}）`);
     L.push('');
-    L.push(`人に渡すときの URL: ${BASE_URL}/profile`);
+    L.push(`人に渡すときの URL: ${BASE_URL}/#profile`);
     L.push('');
   }
 

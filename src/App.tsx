@@ -31,8 +31,6 @@ export default function App() {
         <Route path="/" element={<Home />} />
         <Route path="/services" element={<Navigate to="/#services" replace />} />
         <Route path="/contact" element={<Navigate to="/#contact" replace />} />
-        {/* 登壇・寄稿の主催者に渡す URL。プロフィール文と写真が開いた状態で届く */}
-        <Route path="/profile" element={<Navigate to="/#profile" replace />} />
         <Route path="/moba" element={<Suspense fallback={null}><Moba /></Suspense>} />
         <Route path="*" element={<Navigate to="/" />} />
       </Routes>

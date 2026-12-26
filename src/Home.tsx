@@ -794,7 +794,7 @@ function ProfileBios() {
   // 300字版をデフォルト表示にする
   const [selected, setSelected] = useState(profile.bios.length - 1);
 
-  // /profile（= /#profile）で開かれたら、最初から開いて見せる。
+  // /#profile で開かれたら、最初から開いて見せる。
   // 主催者に URL を1本渡せば、文と写真にそのまま届くようにするため。
   const { hash } = useLocation();
   useEffect(() => {
