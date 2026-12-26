@@ -12,9 +12,9 @@
     "lint": "eslint .",
     "preview": "vite preview",
     "predeploy": "npm run build",
-    "deploy": "gh-pages -d dist"
+    "deploy": "cf deploy ./dist"
   },
-  "homepage": "https://yukagil.github.io",
+  "homepage": "https://yukagil.com",
   "dependencies": {
     "lucide-react": "^0.562.0",
     "qrcode": "^1.5.4",

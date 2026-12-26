@@ -15,7 +15,7 @@ const DATA_DIR = resolve(ROOT, 'src/data');
 const PUBLIC_DIR = resolve(ROOT, 'public');
 const PUBLIC_DATA_DIR = resolve(PUBLIC_DIR, 'data');
 
-const BASE_URL = 'https://yukagil.github.io';
+const BASE_URL = 'https://yukagil.com';
 
 function readData(filename) {
   const path = resolve(DATA_DIR, filename);

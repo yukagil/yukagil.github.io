@@ -3,7 +3,7 @@
   "tagline": "良い組織が、良いプロダクトをつくる",
   "jobTitle": "Product Manager",
   "handle": "@yukagil",
-  "url": "https://yukagil.github.io",
+  "url": "https://yukagil.com",
   "imageUrl": "/images/avatar.webp",
   "positions": [
     "Muture 執行役員 CPO",
@@ -58,13 +58,13 @@
     "qabox": "https://note.com/qa/yukagil"
   },
   "contact": {
-    "formUrl": "https://yukagil.github.io/#contact",
+    "formUrl": "https://yukagil.com/#contact",
     "note": "お問い合わせはサイト内の Contact フォーム、または X / LinkedIn のダイレクトメッセージから受け付けています。相談内容が固まっていない段階でも歓迎します。",
     "responseTime": "3営業日以内",
     "preferredChannels": [
       {
         "label": "Contact フォーム",
-        "url": "https://yukagil.github.io/#contact"
+        "url": "https://yukagil.com/#contact"
       },
       {
         "label": "X (Twitter) DM",

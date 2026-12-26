@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://yukagil.github.io/sitemap.xml
+Sitemap: https://yukagil.com/sitemap.xml

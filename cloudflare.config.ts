@@ -6,6 +6,7 @@ export default defineConfig({
   worker: {
     name: "yukagil-portfolio",
     compatibilityDate: "2026-12-26",
+    domains: ["yukagil.com"],
     assets: {
       // /services など React Router が受けるパスは index.html に返す
       notFoundHandling: "single-page-application",

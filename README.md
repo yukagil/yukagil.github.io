@@ -2,7 +2,7 @@
 
 Yuta Kanehara のポートフォリオサイト
 
-🔗 **Live Site**: https://yukagil.github.io
+🔗 **Live Site**: https://yukagil.com
 
 ## 技術スタック
 
@@ -10,7 +10,7 @@ Yuta Kanehara のポートフォリオサイト
 - **Build Tool**: Vite
 - **Styling**: Tailwind CSS v4
 - **Icons**: Lucide React
-- **Hosting**: GitHub Pages
+- **Hosting**: Cloudflare Workers（静的アセット）
 
 ## セットアップ
 
@@ -47,7 +47,10 @@ npm run build
 npm run fetch-data
 ```
 
-### GitHub Pagesへデプロイ
+### デプロイ
+`main` に push すると GitHub Actions（`.github/workflows/deploy.yml`）が Cloudflare Workers にデプロイする。note の新着を拾うため、毎朝6時にも走る。
+
+手元から出すとき:
 ```bash
 npm run deploy
 ```
@@ -137,10 +140,7 @@ JS を実行しないクローラ／AIエージェントにもコンテンツが
 
 ### 内容を反映するには
 
-JSON を編集したあと、再ビルド＆デプロイを実行する：
-```bash
-npm run deploy
-```
+JSON を編集したあと、`main` に push する。
 
 ## ライセンス
 

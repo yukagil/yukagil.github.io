@@ -669,7 +669,7 @@ function QrModal({ profile, onClose }: {
 
   useEffect(() => {
     if (canvasRef.current) {
-      QRCode.toCanvas(canvasRef.current, 'https://yukagil.github.io', {
+      QRCode.toCanvas(canvasRef.current, 'https://yukagil.com', {
         width: 176,
         margin: 1,
         color: { dark: '#2C2A25', light: '#FFFFFF' },
