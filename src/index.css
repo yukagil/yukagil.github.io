@@ -430,16 +430,13 @@ main .game-select:focus-within::before {
    モバイルでは URL バーの伸縮で下端が動き、巨大な box-shadow が
    スクロール中に再描画されてガタついた。 */
 :root {
-  --frame: 8px;
-  --frame-radius: 16px;
+  /* 2026-12-27 に縁取りを外した。幅と角丸を 0 にしてあるだけで、
+     仕組み（#root の内側だけをスクロールさせる）は残している。
+     戻すときは 8px / 16px（900px 以上は 14px）にする */
+  --frame: 0px;
+  --frame-radius: 0px;
   /* 常駐ヘッダーの高さ。ジャンプ先が隠れないよう逃がすのに使う */
   --hud-height: 46px;
-}
-
-@media (min-width: 900px) {
-  :root {
-    --frame: 14px;
-  }
 }
 
 html {
@@ -606,16 +603,13 @@ html {
    オーバーレイで描き、padding は「本文を枠の下に潜らせない」ためだけに
    残している。 */
 :root {
-  --frame: 8px;
-  --frame-radius: 16px;
+  /* 2026-12-27 に縁取りを外した。幅と角丸を 0 にしてあるだけで、
+     仕組み（#root の内側だけをスクロールさせる）は残している。
+     戻すときは 8px / 16px（900px 以上は 14px）にする */
+  --frame: 0px;
+  --frame-radius: 0px;
   /* 常駐ヘッダーの高さ。ジャンプ先が隠れないよう逃がすのに使う */
   --hud-height: 46px;
-}
-
-@media (min-width: 900px) {
-  :root {
-    --frame: 14px;
-  }
 }
 
 body {
