@@ -50,10 +50,7 @@ npm run fetch-data
 ### デプロイ
 `main` に push すると GitHub Actions（`.github/workflows/deploy.yml`）が Cloudflare Workers にデプロイする。note の新着を拾うため、毎朝6時にも走る。
 
-手元から出すとき:
-```bash
-npm run deploy
-```
+手元からはデプロイしない（`npm run deploy` は外してある）。本番に出す経路は `main` への push だけにしている。
 
 ## プロジェクト構成
 

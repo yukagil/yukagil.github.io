@@ -10,9 +10,7 @@
     "build": "npm run fetch-data && npm run gen-agent-assets && tsc -b && BUILD_TIMESTAMP=$(node -e 'process.stdout.write(String(Date.now()))') npm run build:bundle",
     "build:bundle": "vite build && vite build --ssr src/entry-server.tsx --outDir dist-ssr && node scripts/prerender.js",
     "lint": "eslint .",
-    "preview": "vite preview",
-    "predeploy": "npm run build",
-    "deploy": "cf deploy ./dist"
+    "preview": "vite preview"
   },
   "homepage": "https://yukagil.com",
   "dependencies": {
@@ -35,7 +33,6 @@
     "eslint": "^9.39.1",
     "eslint-plugin-react-hooks": "^7.0.1",
     "eslint-plugin-react-refresh": "^0.4.24",
-    "gh-pages": "^6.3.0",
     "globals": "^16.5.0",
     "postcss": "^8.5.6",
     "tailwindcss": "^4.1.18",
