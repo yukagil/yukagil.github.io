@@ -1,6 +1,7 @@
 // フォントの比較用パネル。URL に ?fontlab を付けたときだけ index.html から読み込まれる。
 // パターンを選ぶと、Google Fonts の読み込みと CSS 変数（--font-display / --font-body / --font-mono）
-// をその場で差し替える。数字キー 1〜5 でも切り替えられる。選んだパターンは再読み込み後も残る。
+// をその場で差し替える。実測値は 2026-12-26 にトップページを Chrome で開いて測ったもの
+// （フォントファイルの合計と、Google Fonts の CSS の転送量の和）。数字キー 1〜5 でも切り替えられる。選んだパターンは再読み込み後も残る。
 (function () {
   var SYS_MARU = "'Hiragino Maru Gothic ProN', system-ui, sans-serif";
   var SYS_KAKU = "'Hiragino Kaku Gothic ProN', 'Noto Sans JP', system-ui, sans-serif";
@@ -12,31 +13,31 @@
   var PATTERNS = [
     {
       name: 'いま',
-      note: '3書体・9ウェイト',
+      note: '3書体・9ウェイト ／ 実測: 約70ファイル・計 約800KB',
       families: ['Zen+Maru+Gothic:wght@400;500;700;900', 'Zen+Kaku+Gothic+New:wght@400;500;700', 'JetBrains+Mono:wght@400;700'],
       display: MARU, body: KAKU, mono: MONO,
     },
     {
       name: 'ウェイトを絞る',
-      note: '3書体・5ウェイト（丸ゴ 500/700、角ゴ 400/700、等幅 400）',
+      note: '3書体・5ウェイト ／ 実測: 約65ファイル・計 約740KB',
       families: ['Zen+Maru+Gothic:wght@500;700', 'Zen+Kaku+Gothic+New:wght@400;700', 'JetBrains+Mono:wght@400'],
       display: MARU, body: KAKU, mono: MONO,
     },
     {
       name: '丸ゴに統一',
-      note: '1書体・2ウェイト（本文も丸ゴ、等幅は端末のフォント）',
+      note: '1書体・2ウェイト（本文も丸ゴ） ／ 実測: 約50ファイル・計 約640KB',
       families: ['Zen+Maru+Gothic:wght@400;700'],
       display: MARU, body: MARU, mono: SYS_MONO,
     },
     {
       name: '見出しだけ',
-      note: '1書体・1ウェイト（見出しのみ丸ゴ 700、本文と等幅は端末のフォント）',
+      note: '見出しのみ丸ゴ 700 ／ 実測: 約17ファイル・計 約230KB',
       families: ['Zen+Maru+Gothic:wght@700'],
       display: MARU, body: SYS_KAKU, mono: SYS_MONO,
     },
     {
       name: 'Web フォントなし',
-      note: '0書体（すべて端末のフォント）',
+      note: 'すべて端末のフォント ／ 0ファイル・0KB',
       families: [],
       display: SYS_MARU, body: SYS_KAKU, mono: SYS_MONO,
     },
