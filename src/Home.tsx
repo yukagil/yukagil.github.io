@@ -18,6 +18,7 @@ import {
   ChevronDown,
   MessageCircle,
   Copy,
+  Download,
 } from 'lucide-react';
 
 import staticSpeakings from './data/speakings.json';
@@ -25,6 +26,9 @@ import staticInterviews from './data/interviews.json';
 import staticWritings from './data/writings.json';
 import staticProfile from './data/profile.json';
 import qabox from './data/qabox.json';
+
+import { Link as RouterLink, useLocation } from 'react-router-dom';
+import { useSecretEntrance } from './moba/useSecretEntrance';
 
 declare const __BUILD_DATE__: string;
 declare const __BUILD_YEAR__: number;
@@ -160,6 +164,7 @@ export default function Home() {
   const [writingYear, setWritingYear] = useState('all');
   const [speakingYear, setSpeakingYear] = useState('all');
   const flashRef = useRef<HTMLDivElement>(null);
+  const tapSecret = useSecretEntrance();
 
   // DQ encounter transition (flash on enter, simple fade on return)
   const handleCardFlip = useCallback(() => {
@@ -283,6 +288,7 @@ export default function Home() {
                   <img
                     src="/pixel-avatar.png"
                     alt=""
+                    onClick={(e) => { e.stopPropagation(); tapSecret(); }}
                     className="w-full h-full object-cover"
                     style={{ imageRendering: 'pixelated' } as React.CSSProperties}
                   />
@@ -341,6 +347,15 @@ export default function Home() {
                       </span>
                     </div>
                   ))}
+                </div>
+
+                {/* 隠しページへの導線。RPG の未開放ステータスのように「？？？」とだけ
+                    薄く出しておく。押すと裏ページへ飛ぶ */}
+                <div className="flex items-center gap-2 mt-3 pt-2" style={{ borderTop: '1px dashed var(--color-border)' }}>
+                  <span style={{ color: 'var(--color-text-muted)' }}>SECRET</span>
+                  <RouterLink to="/moba" className="secret-link" aria-label="隠しページ" onClick={(e) => e.stopPropagation()}>
+                    ？？？
+                  </RouterLink>
                 </div>
               </div>
 
@@ -779,8 +794,21 @@ function ProfileBios() {
   // 300字版をデフォルト表示にする
   const [selected, setSelected] = useState(profile.bios.length - 1);
 
+  // /profile（= /#profile）で開かれたら、最初から開いて見せる。
+  // 主催者に URL を1本渡せば、文と写真にそのまま届くようにするため。
+  const { hash } = useLocation();
+  useEffect(() => {
+    if (hash !== '#profile') return;
+    // 開くと高さが変わるので、開くのと位置合わせを次の描画でまとめて行う
+    const id = requestAnimationFrame(() => {
+      setOpen(true);
+      requestAnimationFrame(() => document.getElementById('profile')?.scrollIntoView());
+    });
+    return () => cancelAnimationFrame(id);
+  }, [hash]);
+
   return (
-    <div className="mt-6 pt-5" style={{ borderTop: '1px solid var(--color-border)' }}>
+    <div id="profile" className="mt-6 pt-5" style={{ borderTop: '1px solid var(--color-border)', scrollMarginTop: '5.5rem' }}>
       <button
         onClick={() => setOpen((v) => !v)}
         aria-expanded={open}
@@ -793,7 +821,7 @@ function ProfileBios() {
           className="transition-transform"
           style={{ transform: open ? 'rotate(180deg)' : 'rotate(-90deg)' }}
         />
-        プロフィール文（登壇・寄稿用）
+        プロフィール文・写真（登壇・寄稿用）
       </button>
 
       <div id="profile-bios" hidden={!open} className="mt-3">
@@ -837,6 +865,41 @@ function ProfileBios() {
             <div key={bio.label} hidden={i !== selected}>
               <BioCard text={bio.text} />
             </div>
+          ))}
+        </div>
+
+        {/* プロフィール写真。所属ごとに1枚ずつ。押すと元の大きさの JPG を保存できる */}
+        <p className="text-xs mt-5 mb-3" style={{ color: 'var(--color-text-muted)' }}>
+          写真は、ご紹介する所属に合わせてお選びください。
+        </p>
+        <div className="flex flex-wrap gap-3">
+          {profile.photos.map((photo) => (
+            <a
+              key={photo.url}
+              href={photo.url}
+              download
+              className="block rounded-xl p-2 press-in"
+              style={{ border: '1px solid var(--color-border)', backgroundColor: 'var(--color-surface)' }}
+              aria-label={`${photo.label} のプロフィール写真をダウンロード`}
+            >
+              <img
+                src={photo.thumbUrl}
+                alt={`${profile.name}（${photo.label}）`}
+                width={160}
+                height={160}
+                loading="lazy"
+                decoding="async"
+                className="block rounded-lg object-cover"
+                style={{ width: 128, height: 128 }}
+              />
+              <span className="flex items-center justify-between gap-2 mt-2 px-0.5">
+                <span className="text-xs font-bold" style={{ color: 'var(--color-text)' }}>{photo.label}</span>
+                <span className="inline-flex items-center gap-1 font-mono text-xs" style={{ color: 'var(--color-text-muted)' }}>
+                  <Download size={11} />
+                  JPG
+                </span>
+              </span>
+            </a>
           ))}
         </div>
       </div>

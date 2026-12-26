@@ -76,6 +76,15 @@ function buildLlmsTxt() {
     L.push('');
   }
 
+  if (profile.photos?.length) {
+    L.push('### プロフィール写真');
+    L.push('');
+    for (const ph of profile.photos) L.push(`- ${ph.label}: ${BASE_URL}${ph.url}（${ph.size}）`);
+    L.push('');
+    L.push(`人に渡すときの URL: ${BASE_URL}/profile`);
+    L.push('');
+  }
+
   L.push('## Experience');
   L.push('');
   for (const e of profile.experiences) {

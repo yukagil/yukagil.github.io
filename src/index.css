@@ -661,3 +661,23 @@ main section,
 main section > h2 {
   scroll-margin-top: calc(var(--frame) + var(--hud-height) + 16px);
 }
+
+/* ===== 隠しリンク =====
+   カード裏のステータス画面にある SECRET の値。未開放の項目のように
+   「？？？」を薄く出しておき、カーソルやフォーカスを当てると赤くなる。
+   スマホでも気づけるよう、見えない文字にはしていない。 */
+.secret-link {
+  color: var(--color-text-muted);
+  opacity: 0.55;
+  text-decoration: none;
+  letter-spacing: 0.1em;
+  /* 文字は小さいので、押せる範囲だけ広げる */
+  padding: 6px 10px;
+  margin: -6px -10px;
+  transition: color var(--duration-fast), opacity var(--duration-fast);
+}
+.secret-link:hover,
+.secret-link:focus-visible {
+  color: var(--color-accent);
+  opacity: 1;
+}

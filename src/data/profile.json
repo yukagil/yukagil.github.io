@@ -11,6 +11,20 @@
   ],
   "about": "プロダクトマネジメントを軸に、戦略から実装までをアラインメントすることで、チームと共に価値あるプロダクトを届けます。個の馬力ではなく、組織で課題を解決するアプローチを大切にしています。",
   "description": "プロダクトマネジメントを軸に、戦略から実装までをアラインメントすることで、チームと共に価値あるプロダクトを届けます。10年以上のプロダクトづくりの経験をベースに、人・組織・事業・経営それぞれのレイヤーにおける、理論と実践の両方に基づいた再現性のある現実的なアプローチを大切にしています。",
+  "photos": [
+    {
+      "label": "Muture",
+      "url": "/images/profile-muture.jpg",
+      "thumbUrl": "/images/profile-muture-thumb.webp",
+      "size": "840×840"
+    },
+    {
+      "label": "marui unite",
+      "url": "/images/profile-unite.jpg",
+      "thumbUrl": "/images/profile-unite-thumb.webp",
+      "size": "890×890"
+    }
+  ],
   "bios": [
     {
       "label": "50文字程度",
