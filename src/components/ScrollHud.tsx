@@ -11,7 +11,7 @@ const LINKS = [
     href: profile.socials.twitter,
     icon: (
       <img
-        src="https://abs.twimg.com/responsive-web/client-web/icon-svg.ea5ff4aa.svg"
+        src="/images/icons/x.svg"
         alt=""
         className="w-4 h-4"
       />
@@ -22,7 +22,7 @@ const LINKS = [
     href: profile.socials.note,
     icon: (
       <img
-        src="https://assets.st-note.com/poc-image/manual/note-common-images/production/icons/android-chrome-192x192.png"
+        src="/images/icons/note.webp"
         alt=""
         className="w-4 h-4 rounded-sm"
       />

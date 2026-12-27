@@ -1,5 +1,4 @@
 import { useState, useEffect, useRef, useCallback } from 'react';
-import QRCode from 'qrcode';
 import SEO from './components/SEO';
 import ParticleBackground from './components/ParticleBackground';
 import ScrollHud from './components/ScrollHud';
@@ -250,14 +249,14 @@ export default function Home() {
                 <SocialIcon
                   href={profile.socials.twitter}
                   label="X"
-                  icon={<img src="https://abs.twimg.com/responsive-web/client-web/icon-svg.ea5ff4aa.svg" alt="" className="w-[18px] h-[18px]" />}
+                  icon={<img src="/images/icons/x.svg" alt="" className="w-[18px] h-[18px]" />}
                 />
                 <SocialIcon href={profile.socials.linkedin} label="LinkedIn" icon={<Linkedin size={18} />} />
                 <SocialIcon href={profile.socials.facebook} label="Facebook" icon={<Facebook size={18} />} />
                 <SocialIcon
                   href={profile.socials.youtrust}
                   label="YOUTRUST"
-                  icon={<img src="https://daxgddo8oz9ps.cloudfront.net/assets/common/favicon-f68a538cb715f05c5bcda84989832063f19220d53cf957de83385ca7ba3d9abc.png" alt="" className="w-[18px] h-[18px] grayscale" />}
+                  icon={<img src="/images/icons/youtrust.webp" alt="" className="w-[18px] h-[18px] grayscale" />}
                 />
                 <button
                   onClick={(e) => { e.stopPropagation(); setShowQr(true); }}
@@ -286,7 +285,7 @@ export default function Home() {
                   style={{ border: '2px solid var(--color-border-strong)' }}
                 >
                   <img
-                    src="/pixel-avatar.png"
+                    src="/pixel-avatar.webp"
                     alt=""
                     onClick={(e) => { e.stopPropagation(); tapSecret(); }}
                     className="w-full h-full object-cover"
@@ -367,11 +366,11 @@ export default function Home() {
           )}
         </div>
 
-        {/* Flip hint */}
+        {/* Scroll cue。カードの裏返し（ダブルタップ）は案内せず、見つけた人だけのものにする */}
         {!isFlipped && (
           <div className="absolute bottom-16 z-10 flip-hint">
             <span className="font-mono text-xs" style={{ color: 'var(--color-text-muted)' }}>
-              double tap to flip
+              ▼ scroll down
             </span>
           </div>
         )}
@@ -683,13 +682,17 @@ function QrModal({ profile, onClose }: {
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
-    if (canvasRef.current) {
+    // QR を開いたときにだけライブラリを読む。最初の JS に含めない
+    let cancelled = false;
+    import('qrcode').then(({ default: QRCode }) => {
+      if (cancelled || !canvasRef.current) return;
       QRCode.toCanvas(canvasRef.current, 'https://yukagil.com', {
         width: 176,
         margin: 1,
         color: { dark: '#2C2A25', light: '#FFFFFF' },
       });
-    }
+    });
+    return () => { cancelled = true; };
   }, []);
 
   return (
