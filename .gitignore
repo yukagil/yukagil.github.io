@@ -17,7 +17,7 @@ public/llms.txt
 public/sitemap.xml
 public/data/
 
-# Environment variables (API keys)
+# 環境変数。いまは使っていないが、置いてしまったときに備えて除外しておく
 .env
 .env.local
 

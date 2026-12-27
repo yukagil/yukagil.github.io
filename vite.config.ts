@@ -22,8 +22,6 @@ export default defineConfig({
     __BUILD_DATE__: JSON.stringify(buildDate),
     __BUILD_YEAR__: JSON.stringify(buildTimestamp.getFullYear()),
   },
-  // GitHub Pages用の設定
-  // ユーザーサイト (username.github.io) の場合は '/' のままでOK
-  // プロジェクトサイト (username.github.io/repo-name) の場合は '/repo-name/' に変更
+  // yukagil.com の直下で配るので '/' のまま
   base: '/',
 })

@@ -55,7 +55,7 @@ npm run fetch-data
 ## プロジェクト構成
 
 ```
-my-portfolio/
+yukagil.github.io/
 ├── src/
 │   ├── App.tsx             # ルーティング
 │   ├── Home.tsx            # ページ本体

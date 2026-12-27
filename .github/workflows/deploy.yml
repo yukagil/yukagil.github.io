@@ -18,6 +18,7 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: read
+      actions: write # 下の「定期実行を止めない」手順が使う
     steps:
       - uses: actions/checkout@v6
       - uses: actions/setup-node@v6
@@ -32,3 +33,10 @@ jobs:
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      # 公開リポジトリの定期実行は、60日コミットが無いと GitHub が自動で止める。
+      # ワークフローを有効にし直すとこの期限が延びるので、定期実行のたびに呼ぶ。
+      - name: 定期実行を止めない
+        if: github.event_name == 'schedule'
+        run: gh api -X PUT "repos/${{ github.repository }}/actions/workflows/deploy.yml/enable"
+        env:
+          GH_TOKEN: ${{ github.token }}
